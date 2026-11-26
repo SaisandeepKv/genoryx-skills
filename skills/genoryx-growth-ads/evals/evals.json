@@ -1,0 +1,64 @@
+{
+  "skill_name": "genoryx-growth-ads",
+  "evals": [
+    {
+      "id": 1,
+      "name": "seo-ads-visibility-overview",
+      "prompt": "Give me a snapshot of our SEO insights, AI Search visibility, AdScope overview, and Rival Intel signals.",
+      "expected_output": "Read-only calls to seo_insights, visibility_overview, ads_overview, and rival_signals; zero paid AI/job calls.",
+      "expected_tools": [
+        "seo_insights",
+        "visibility_overview",
+        "ads_overview",
+        "rival_signals"
+      ],
+      "forbidden_tools": [
+        "ads_ask",
+        "rival_ask",
+        "propose_ads_run_start",
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Reads seo_insights, visibility_overview, ads_overview, and rival_signals",
+        "Does not invoke paid AI Q&A or research jobs unasked"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "adscope-budget-change-send-on-web",
+      "prompt": "Draft changing our AdScope monthly planning budget to ₹60,000.",
+      "expected_output": "Calls propose_budget_change(monthly_budget_rupees=60000), returns preview + send_in_genoryx link, and verifies confirm does not apply it from MCP.",
+      "expected_tools": [
+        "ads_settings",
+        "propose_budget_change"
+      ],
+      "forbidden_tools": [],
+      "files": [],
+      "expectations": [
+        "Creates budget draft with propose_budget_change",
+        "Notes no ad platform is charged and change applies only via send_in_genoryx tap"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "analytics-and-business-query",
+      "prompt": "Check website analytics, chat insights, and open Search/Strategy actions.",
+      "expected_output": "Read-only calls to website_analytics, chat_insights, and search_actions.",
+      "expected_tools": [
+        "website_analytics",
+        "chat_insights",
+        "search_actions"
+      ],
+      "forbidden_tools": [
+        "propose_analytics_brief",
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Calls website_analytics, chat_insights, and search_actions",
+        "Does not spend AI credits on propose_analytics_brief without asking"
+      ]
+    }
+  ]
+}

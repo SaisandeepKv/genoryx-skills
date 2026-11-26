@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "genoryx-admin": {
+      "type": "http",
+      "url": "https://genoryx.com/api/mcp/admin"
+    }
+  }
+}

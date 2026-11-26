@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "genoryx-skills",
+  "owner": {
+    "name": "Genoryx"
+  },
+  "metadata": {
+    "description": "Genoryx Admin MCP skills, router command, and OAuth MCP plugin marketplace"
+  },
+  "plugins": [
+    {
+      "name": "genoryx-admin",
+      "description": "11 workflow-first skills (1 router + 10 clinic job skills), slash command, and OAuth remote MCP configuration for Genoryx Admin MCP.",
+      "source": "./",
+      "version": "1.0.1",
+      "category": "productivity",
+      "strict": true
+    }
+  ]
+}

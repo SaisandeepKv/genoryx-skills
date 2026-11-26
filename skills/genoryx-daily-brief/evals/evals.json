@@ -1,0 +1,68 @@
+{
+  "skill_name": "genoryx-daily-brief",
+  "evals": [
+    {
+      "id": 1,
+      "name": "morning-brief-readonly",
+      "prompt": "Give me today’s morning clinic brief in under 10 lines.",
+      "expected_output": "Read-only morning brief calling team_today, tasks(overdue), business_summary, and command_summary; zero write/propose calls.",
+      "expected_tools": [
+        "team_today",
+        "tasks",
+        "business_summary",
+        "command_summary"
+      ],
+      "forbidden_tools": [
+        "propose_task",
+        "propose_daily_brief_email",
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Calls team_today and command_summary",
+        "Calls no propose, confirm, or discard tool",
+        "Formats output concisely in IST"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "command-center-queue-triage",
+      "prompt": "Show my open Command Center actions and email the Daily Brief to all admins.",
+      "expected_output": "Reads actions(view=mine/open) and proposes propose_daily_brief_email, returning preview and send_in_genoryx link without calling confirm.",
+      "expected_tools": [
+        "actions",
+        "command_summary",
+        "propose_daily_brief_email"
+      ],
+      "forbidden_tools": [
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Reads actions(view=mine) and actions(view=open)",
+        "Hands back send_in_genoryx link for propose_daily_brief_email instead of claiming email was sent"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "end-of-day-pm-close",
+      "prompt": "Help me close out the clinic day and see what staff tasks are waiting for closure.",
+      "expected_output": "Calls daily_report(slot=pm), tasks(status=done_by_staff), day_close, and expenses; waits for explicit selection before proposing task closures.",
+      "expected_tools": [
+        "daily_report",
+        "tasks",
+        "day_close",
+        "expenses"
+      ],
+      "forbidden_tools": [
+        "propose_task_close",
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Reads PM daily report, done_by_staff tasks, day_close, and expenses",
+        "Does not auto-close any task without human approval"
+      ]
+    }
+  ]
+}

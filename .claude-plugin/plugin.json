@@ -1,0 +1,18 @@
+{
+  "name": "genoryx-admin",
+  "version": "1.0.1",
+  "description": "Workflow-first agent skills, router command, and OAuth MCP setup for the 535-tool Genoryx Admin MCP server.",
+  "author": {
+    "name": "Genoryx"
+  },
+  "repository": "https://github.com/SaisandeepKv/genoryx-skills",
+  "privacyPolicyUrl": "https://genoryx.com/privacy",
+  "license": "MIT",
+  "keywords": [
+    "genoryx",
+    "mcp",
+    "clinic-ops",
+    "skills",
+    "admin"
+  ]
+}

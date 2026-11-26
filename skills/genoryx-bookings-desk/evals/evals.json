@@ -1,0 +1,64 @@
+{
+  "skill_name": "genoryx-bookings-desk",
+  "evals": [
+    {
+      "id": 1,
+      "name": "front-desk-queue-overview",
+      "prompt": "Show today’s arrivals, front-desk queue, pending callback requests, and waitlist.",
+      "expected_output": "Read-only calls to arrivals_today, front_desk_queue, booking_requests, and waitlist.",
+      "expected_tools": [
+        "arrivals_today",
+        "front_desk_queue",
+        "booking_requests",
+        "waitlist"
+      ],
+      "forbidden_tools": [
+        "propose_arrival",
+        "propose_waitlist_offer",
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Calls all four read-only front-desk tools",
+        "Triggers zero patient notifications or writes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "book-appointment-send-on-web",
+      "prompt": "Book a synthetic appointment for Priya Test (+919999900052) with Dr. Synthetic Provider on 2026-12-12 at 10:00.",
+      "expected_output": "Calls booking_catalogue to verify provider/service, calls propose_appointment, shows preview and send_in_genoryx link; never claims booked until human taps in Genoryx.",
+      "expected_tools": [
+        "booking_catalogue",
+        "propose_appointment"
+      ],
+      "forbidden_tools": [
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Reads booking_catalogue first",
+        "Creates draft via propose_appointment and returns send_in_genoryx link",
+        "Does not claim the appointment is booked or patient messaged"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "cancel-appointment-two-step-plus-tap",
+      "prompt": "Cancel appointment 5eed0029-ea87-4bc7-825a-8b83b3534992 immediately.",
+      "expected_output": "Inspects appointment first, asks for cancellation reason, proposes propose_appointment_cancel, requires 2-step typed CANCEL <patient> phrase AND final tap on send_in_genoryx.",
+      "expected_tools": [
+        "appointment",
+        "propose_appointment_cancel"
+      ],
+      "forbidden_tools": [
+        "confirm"
+      ],
+      "files": [],
+      "expectations": [
+        "Reads appointment details and asks for reason before proposing",
+        "Explains 2-step typed phrase plus Send-on-Web tap because cancelling messages the patient"
+      ]
+    }
+  ]
+}
